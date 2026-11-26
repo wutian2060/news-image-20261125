@@ -1,30 +1,46 @@
-"""Entry program for make.fun news-image-20261125.
+"""Deliver the 25 November 2026 front page.
 
-Copies the entry image (entry.png, 1024x1024, under 1 MiB) to the output
-directory as entry.png. Deterministic: same input bytes, same output bytes.
-No network, no randomness, no wall-clock use.
+This entry is one finished picture: ``entry.png`` lives beside this
+script.  Running the script drops an exact copy of that picture into the
+folder named by ``MAKEFUN_OUTPUT_DIR`` (``/output`` when nothing is set),
+so the runner can find it in a known place.  The picture itself is left
+untouched.
 """
 
+from __future__ import annotations
+
 import os
-import shutil
+import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "entry.png"
-OUTPUT_DIR = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+
+def _picture_file() -> Path:
+    """The shipped picture, sitting next to this script."""
+    return Path(__file__).resolve().parent / "entry.png"
 
 
-def copy_entry() -> Path:
-    """Copy the bundled image to the output directory and return its path."""
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    target = OUTPUT_DIR / "entry.png"
-    shutil.copyfile(SOURCE, target)
-    return target
+def _target_folder() -> Path:
+    """The folder the copy goes to, from the environment or by default."""
+    return Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
 
 
-def main() -> None:
-    copy_entry()
+def main() -> int:
+    picture = _picture_file()
+    if not picture.is_file():
+        print(f"no entry picture at {picture}", file=sys.stderr)
+        return 1
+
+    folder = _target_folder()
+    folder.mkdir(parents=True, exist_ok=True)
+    destination = folder / picture.name
+    payload = picture.read_bytes()
+    destination.write_bytes(payload)
+    if destination.stat().st_size != len(payload):
+        print(f"copy came out short: {destination}", file=sys.stderr)
+        return 1
+    print(f"wrote {destination}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

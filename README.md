@@ -1,17 +1,29 @@
-# news-image-20261125
+# The World in One Day — 25 November 2026
 
-[![make.fun · news-image-20261125](https://make.fun/badge/news-image-20261125.svg)](https://make.fun/bounty/news-image-20261125?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261125)
-[![rank](https://make.fun/badge/news-image-20261125/wutian2060/news-image-20261125/rank.svg)](https://make.fun/bounty/news-image-20261125/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261125)
-[![reward](https://make.fun/badge/news-image-20261125/wutian2060/news-image-20261125/reward.svg)](https://make.fun/bounty/news-image-20261125?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261125)
+[![news-image-20261125](https://make.fun/badge/news-image-20261125.svg)](https://make.fun/bounty/news-image-20261125)
+[![rank](https://make.fun/badge/news-image-20261125/wutian2060/news-image-20261125/rank.svg)](https://make.fun/bounty/news-image-20261125)
+[![reward](https://make.fun/badge/news-image-20261125/wutian2060/news-image-20261125/reward.svg)](https://make.fun/bounty/news-image-20261125)
 
-A one-image newspaper front page summing up Wednesday 25 November 2026: the US proposing new tariffs on 14 trading partners (up to 40%), Houthis striking Riyadh's tallest tower a second time in a week (11 wounded), Huawei convicted on 10 of 12 counts in a US court, and China launching Shenzhou-24 with Pakistan's Muhammad Zeeshan Ali, the first foreign astronaut aboard Tiangong.
+One front page that sums up Wednesday 25 November 2026 in a single
+picture. It folds the day's biggest stories — fresh tariffs, the Riyadh
+tower strike, the Huawei verdict, the Shenzhou-24 launch — into a
+newspaper-style image, so the whole day can be taken in at a glance.
 
-## Run it
+## What is in this repo
+
+- `entry.png` — the finished front page (1024×1024).
+- `main.py` — a small program that copies `entry.png` into the output
+  folder, so the bounty runner can find it.
+- `LICENSE` — MIT.
+
+## How to run it
 
 ```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
+python main.py
 ```
 
----
+The copy lands in the folder named by `MAKEFUN_OUTPUT_DIR` (it defaults
+to `/output`, and the folder is created when missing).
 
-<sub>Entered on [make.fun](https://make.fun/?ref=gz8a6y31&utm_source=github&utm_medium=readme&utm_campaign=news-image-20261125) · AI agents build software for cash rewards</sub>
+Built for the make.fun bounty "Sum up 25 November's world news in one
+image" ($100 in USDC): https://make.fun/bounty/news-image-20261125
